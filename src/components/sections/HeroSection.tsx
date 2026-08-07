@@ -30,14 +30,6 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
     }
   };
 
-  const codeLines = [
-    "import { CyberX_Friday, CyberShield } from 'cmj-security';",
-    "const engineer = new SecurityEngineer({ name: 'Chrison' });",
-    "await engineer.initializeToolkit({ mode: 'active' });",
-    "const securityStatus = await CyberShield.scan();",
-    "console.log('CyberX (Friday): Systems Operational.');"
-  ];
-
   return (
     <section id="hero" className="relative min-h-screen flex items-center justify-center pt-28 pb-16 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
@@ -165,6 +157,17 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="rounded-[20px] bg-[#0A0F24]/90 border border-cyan-500/30 backdrop-blur-2xl shadow-[0_0_50px_rgba(0,229,255,0.2)] overflow-hidden"
             >
+              {/* Top Badge & Status Header Bar */}
+              <div className="px-4 py-2 bg-[#050816] border-b border-slate-800 flex items-center justify-between text-xs font-mono">
+                <span className="px-2.5 py-0.5 rounded-md bg-cyan-950/80 text-cyan-300 border border-cyan-500/40 font-bold">
+                  CyberX Framework
+                </span>
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="text-emerald-400 font-bold">ONLINE</span>
+                </div>
+              </div>
+
               {/* Portrait & Terminal Header */}
               <div className="p-4 bg-[#050816]/90 border-b border-slate-800 flex items-center gap-4">
                 <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden shrink-0 border-2 border-cyan-400/60 shadow-[0_0_25px_rgba(0,229,255,0.4)] p-0.5 bg-gradient-to-tr from-cyan-500 to-purple-600">
@@ -177,45 +180,164 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
                     <span className="font-heading font-bold text-base text-white">Chrison Mathew Joju</span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-950 text-cyan-400 border border-cyan-500/30">
-                      ONLINE
-                    </span>
                   </div>
                   <div className="text-[11px] font-mono text-cyan-300 mt-1 flex items-center gap-1.5">
-                    <Terminal className="w-3.5 h-3.5 text-cyan-400" /> cyberx-toolkit.py
+                    <Terminal className="w-3.5 h-3.5 text-cyan-400" /> cyberx.py
                   </div>
                 </div>
               </div>
 
-              {/* Code Snippet */}
+              {/* CyberX Runtime Dashboard Terminal Content */}
               <div className="p-5 font-mono text-xs space-y-3 leading-relaxed text-slate-300">
-                {codeLines.map((line, idx) => (
-                  <motion.div
-                    key={idx}
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.4, delay: 0.3 + idx * 0.1 }}
-                    className="flex items-start gap-3"
-                  >
-                    <span className="text-slate-600 select-none w-4 text-right">{idx + 1}</span>
-                    <span className={idx === 0 ? "text-cyan-300" : idx === 1 ? "text-purple-300" : idx === 4 ? "text-emerald-300" : "text-slate-200"}>
-                      {line}
-                    </span>
-                  </motion.div>
-                ))}
-
-                {/* Simulated Live Output */}
-                <div className="mt-4 pt-4 border-t border-slate-800/80 text-[11px] space-y-1">
-                  <div className="text-slate-500 font-bold uppercase tracking-wider text-[10px]">Diagnostics Output:</div>
-                  <div className="text-emerald-400 flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    <span>CyberX Engine: Active Security Auditing</span>
+                
+                {/* Terminal Command & Framework Banner */}
+                <div className="space-y-2">
+                  <div className="text-cyan-300 font-bold flex items-center gap-2">
+                    <span className="text-purple-400">$</span> python cyberx.py
                   </div>
-                  <div className="text-cyan-400 flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-                    <span>Sentinel Defense: 0 Active Vulnerabilities</span>
+
+                  <div className="text-purple-300 font-bold text-sm pt-0.5">
+                    CyberX Framework v2.0
+                  </div>
+
+                  <div className="space-y-1 pt-1">
+                    <div className="flex items-center gap-2">
+                      <span className="text-cyan-400 font-bold">[INFO]</span>
+                      <span className="text-slate-200">Initializing Security Platform...</span>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <span className="text-cyan-400 font-bold">[INFO]</span>
+                      <span className="text-slate-200">Loading Core Modules...</span>
+                    </div>
+                  </div>
+
+                  <div className="space-y-1 pt-1">
+                    <div className="flex items-center gap-2">
+                      <span className="text-emerald-400 font-bold">[OK]</span>
+                      <span className="text-slate-200">Threat Intelligence Ready</span>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <span className="text-emerald-400 font-bold">[OK]</span>
+                      <span className="text-slate-200">Attack Surface Monitor Ready</span>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <span className="text-emerald-400 font-bold">[OK]</span>
+                      <span className="text-slate-200">Vulnerability Assessment Ready</span>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <span className="text-emerald-400 font-bold">[OK]</span>
+                      <span className="text-slate-200">SOC Monitor Online</span>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <span className="text-emerald-400 font-bold">[OK]</span>
+                      <span className="text-slate-200">AI Security Assistant Ready</span>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <span className="text-emerald-400 font-bold">[OK]</span>
+                      <span className="text-slate-200">Incident Reporter Active</span>
+                    </div>
+                  </div>
+
+                  <div className="pt-2 text-[11px] space-y-0.5 border-t border-slate-800/60 text-slate-400">
+                    <div>Environment : <span className="text-cyan-300 font-bold">Kali Linux</span></div>
+                    <div>Workspace   : <span className="text-cyan-300 font-bold">CyberX Framework</span></div>
+                    <div>Version     : <span className="text-cyan-300 font-bold">2.0.0</span></div>
                   </div>
                 </div>
+
+                {/* SECURITY MODULES Section */}
+                <div className="mt-4 pt-4 border-t border-slate-800/80 space-y-2 text-[11px]">
+                  <div className="text-slate-400 font-bold uppercase tracking-wider text-[10px]">
+                    SECURITY MODULES
+                  </div>
+
+                  <div className="space-y-1.5 pt-1 font-mono">
+                    <div className="flex items-center justify-between text-slate-300">
+                      <div className="flex items-center gap-2">
+                        <span className="text-emerald-400 font-bold">✓</span>
+                        <span>Threat Intelligence</span>
+                      </div>
+                      <span className="text-slate-600 select-none hidden sm:inline">........</span>
+                      <span className="text-emerald-400 font-bold">ACTIVE</span>
+                    </div>
+
+                    <div className="flex items-center justify-between text-slate-300">
+                      <div className="flex items-center gap-2">
+                        <span className="text-emerald-400 font-bold">✓</span>
+                        <span>Attack Surface Monitor</span>
+                      </div>
+                      <span className="text-slate-600 select-none hidden sm:inline">.....</span>
+                      <span className="text-emerald-400 font-bold">READY</span>
+                    </div>
+
+                    <div className="flex items-center justify-between text-slate-300">
+                      <div className="flex items-center gap-2">
+                        <span className="text-emerald-400 font-bold">✓</span>
+                        <span>Vulnerability Assessment</span>
+                      </div>
+                      <span className="text-slate-600 select-none hidden sm:inline">...</span>
+                      <span className="text-emerald-400 font-bold">READY</span>
+                    </div>
+
+                    <div className="flex items-center justify-between text-slate-300">
+                      <div className="flex items-center gap-2">
+                        <span className="text-emerald-400 font-bold">✓</span>
+                        <span>SOC Monitor</span>
+                      </div>
+                      <span className="text-slate-600 select-none hidden sm:inline">................</span>
+                      <span className="text-emerald-400 font-bold">ONLINE</span>
+                    </div>
+
+                    <div className="flex items-center justify-between text-slate-300">
+                      <div className="flex items-center gap-2">
+                        <span className="text-emerald-400 font-bold">✓</span>
+                        <span>AI Security Assistant</span>
+                      </div>
+                      <span className="text-slate-600 select-none hidden sm:inline">......</span>
+                      <span className="text-emerald-400 font-bold">ACTIVE</span>
+                    </div>
+
+                    <div className="flex items-center justify-between text-slate-300">
+                      <div className="flex items-center gap-2">
+                        <span className="text-emerald-400 font-bold">✓</span>
+                        <span>Incident Reporter</span>
+                      </div>
+                      <span className="text-slate-600 select-none hidden sm:inline">..........</span>
+                      <span className="text-emerald-400 font-bold">READY</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom Telemetry Statistics */}
+                <div className="mt-4 pt-4 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-5 gap-2 text-[10px] font-mono text-center">
+                  <div className="p-1.5 rounded-lg bg-slate-900/80 border border-slate-800">
+                    <div className="text-slate-400">Workspace</div>
+                    <div className="text-cyan-400 font-bold text-xs mt-0.5">Kali Linux</div>
+                  </div>
+                  <div className="p-1.5 rounded-lg bg-slate-900/80 border border-slate-800">
+                    <div className="text-slate-400">Version</div>
+                    <div className="text-purple-300 font-bold text-xs mt-0.5">2.0</div>
+                  </div>
+                  <div className="p-1.5 rounded-lg bg-slate-900/80 border border-slate-800">
+                    <div className="text-slate-400">Risk Score</div>
+                    <div className="text-emerald-400 font-bold text-xs mt-0.5">LOW</div>
+                  </div>
+                  <div className="p-1.5 rounded-lg bg-slate-900/80 border border-slate-800">
+                    <div className="text-slate-400">Critical Issues</div>
+                    <div className="text-emerald-400 font-bold text-xs mt-0.5">0</div>
+                  </div>
+                  <div className="p-1.5 rounded-lg bg-slate-900/80 border border-slate-800">
+                    <div className="text-slate-400">Last Scan</div>
+                    <div className="text-cyan-300 font-bold text-xs mt-0.5">Today</div>
+                  </div>
+                </div>
+
               </div>
             </motion.div>
 
@@ -235,7 +357,7 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
               className="absolute -bottom-6 -right-6 p-3 rounded-2xl bg-[#0A0F24]/90 border border-purple-500/40 text-purple-300 shadow-[0_0_20px_rgba(124,58,237,0.3)] hidden sm:flex items-center gap-2 text-xs font-mono"
             >
               <ShieldCheck className="w-4 h-4 text-purple-400" />
-              <span>Cybersecurity</span>
+              <span>CyberX Platform</span>
             </motion.div>
 
           </div>

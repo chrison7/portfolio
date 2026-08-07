@@ -91,30 +91,36 @@ export function AboutSection() {
               </h3>
               
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-sans">
-                I am a Cybersecurity and Full-Stack Development student passionate about building secure, scalable, and intelligent software solutions. My interests span Security Operations (SOC), Penetration Testing, AI Security, Secure Application Development, and Cybersecurity Automation.
+                I am a Cybersecurity and Full-Stack Development student passionate about building secure, scalable, and intelligent software solutions. My interests include Security Operations (SOC), Penetration Testing, AI Security, Secure Software Development, Cloud Security, and Cybersecurity Automation.
               </p>
 
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-sans">
-                Currently, I am pursuing a B.Sc. in Mathematics & Computer Science alongside an Advanced Diploma in Information Security, where I continuously strengthen my practical skills through hands-on labs, real-world projects, and cybersecurity research.
+                I enjoy solving practical security challenges through hands-on labs, Capture The Flag (CTF) platforms, and personal projects. Alongside cybersecurity, I design and develop modern web applications using current full-stack technologies while following secure coding practices.
               </p>
 
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-sans">
-                My flagship project, CyberX (Friday), is an AI-powered cybersecurity toolkit designed to automate reconnaissance, vulnerability assessment, security auditing, and defensive security workflows. Through this project, I combine software engineering, artificial intelligence, and cybersecurity into practical solutions.
+                My primary project, CyberX (Friday), is an AI-powered cybersecurity toolkit that combines automation, vulnerability assessment, reconnaissance, reporting, and intelligent security assistance into one platform.
               </p>
 
               <p className="text-cyan-300 text-sm sm:text-base leading-relaxed font-sans font-semibold">
-                I am actively seeking opportunities where I can contribute, learn, and grow as a SOC Analyst, Penetration Tester, and AI Security Engineer while building technologies that improve digital security.
+                I am continuously improving my skills through real-world projects, certifications, Hack The Box, TryHackMe, Microsoft Learn, Cisco Networking Academy, and practical security research.
               </p>
 
-              <div className="pt-4 border-t border-slate-800/80 flex flex-wrap items-center gap-3 text-xs font-mono text-slate-400">
-                <span className="flex items-center gap-1.5 text-cyan-400">
-                  <CheckCircle2 className="w-4 h-4 text-cyan-400" /> SOC Monitoring
+              <div className="pt-4 border-t border-slate-800/80 flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
+                <span className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400" /> SOC Operations
                 </span>
-                <span className="flex items-center gap-1.5 text-purple-400">
-                  <CheckCircle2 className="w-4 h-4 text-purple-400" /> Penetration Testing
+                <span className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-purple-500/10 text-purple-300 border border-purple-500/20">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-purple-400" /> Penetration Testing
                 </span>
-                <span className="flex items-center gap-1.5 text-emerald-400">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" /> AI Security
+                <span className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> AI Security
+                </span>
+                <span className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-sky-500/10 text-sky-300 border border-sky-500/20">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-sky-400" /> Cloud Security
+                </span>
+                <span className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-500/10 text-amber-300 border border-amber-500/20">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-amber-400" /> Secure Development
                 </span>
               </div>
             </GlassCard>

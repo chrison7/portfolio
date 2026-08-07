@@ -2,8 +2,8 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Cpu, Brain, ShieldAlert, Code2, Wrench, Zap } from "lucide-react";
-import { SKILL_CATEGORIES } from "@/data/portfolioData";
+import { Cpu, Brain, ShieldAlert, Code2, Wrench, Zap, Terminal } from "lucide-react";
+import { SKILL_CATEGORIES, CURRENTLY_LEARNING } from "@/data/portfolioData";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Badge } from "@/components/ui/Badge";
 
@@ -14,7 +14,8 @@ export function SkillsSection() {
     "Brain": <Brain className="w-5 h-5" />,
     "ShieldAlert": <ShieldAlert className="w-5 h-5" />,
     "Code2": <Code2 className="w-5 h-5" />,
-    "Wrench": <Wrench className="w-5 h-5" />
+    "Wrench": <Wrench className="w-5 h-5" />,
+    "Terminal": <Terminal className="w-5 h-5" />
   };
 
   return (
@@ -129,6 +130,78 @@ export function SkillsSection() {
             ))}
           </div>
         </motion.div>
+
+        {/* Tech Stack Grid Section */}
+        <div className="mt-16 pt-12 border-t border-slate-800/80 space-y-6">
+          <div className="text-center space-y-2">
+            <h3 className="text-xl font-bold font-heading text-white flex items-center justify-center gap-2">
+              <Code2 className="w-5 h-5 text-cyan-400" /> Complete Core Tech Stack
+            </h3>
+            <p className="text-xs font-mono text-slate-400">
+              Languages, frameworks, databases, penetration testing suites, and ethical hacking platforms
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-2.5 max-w-5xl mx-auto">
+            {[
+              { name: "Python", cat: "Language" },
+              { name: "PHP", cat: "Backend" },
+              { name: "Java", cat: "OOP" },
+              { name: "JavaScript", cat: "Frontend" },
+              { name: "TypeScript", cat: "Typed JS" },
+              { name: "React", cat: "UI Framework" },
+              { name: "Next.js", cat: "App Router" },
+              { name: "Tailwind CSS", cat: "Styling" },
+              { name: "MySQL", cat: "Database" },
+              { name: "Linux", cat: "System OS" },
+              { name: "Git", cat: "Version Control" },
+              { name: "GitHub", cat: "Repositories" },
+              { name: "Docker", cat: "Containers" },
+              { name: "Kali Linux", cat: "Offensive OS" },
+              { name: "Burp Suite", cat: "Web Pentest" },
+              { name: "Wireshark", cat: "Packet Audit" },
+              { name: "Nmap", cat: "Reconnaissance" },
+              { name: "Hack The Box", cat: "Pentest Labs" },
+              { name: "TryHackMe", cat: "Security Rooms" },
+              { name: "Cisco", cat: "Networking" },
+              { name: "Microsoft Learn", cat: "Security Paths" }
+            ].map((tech, idx) => (
+              <span
+                key={idx}
+                className="px-3.5 py-1.5 rounded-xl bg-[#0A0F24] border border-cyan-500/30 text-xs font-mono text-slate-200 hover:border-cyan-400 hover:text-cyan-300 hover:scale-105 transition-all cursor-default flex items-center gap-2"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
+                <span className="font-bold">{tech.name}</span>
+                <span className="text-[10px] text-slate-500">({tech.cat})</span>
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* Currently Learning Section */}
+        <div className="mt-16 pt-12 border-t border-slate-800/80 space-y-6">
+          <div className="text-center space-y-2">
+            <h3 className="text-xl font-bold font-heading text-white flex items-center justify-center gap-2">
+              <Zap className="w-5 h-5 text-purple-400" /> Currently Learning & Expanding
+            </h3>
+            <p className="text-xs font-mono text-slate-400">
+              Active security research domains, cloud infrastructure, and advanced defense tools
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            {CURRENTLY_LEARNING.map((item, idx) => (
+              <GlassCard
+                key={idx}
+                className="p-4 text-center space-y-1.5 border-purple-500/20 hover:border-purple-400/60 transition-all"
+              >
+                <div className="w-2 h-2 rounded-full bg-purple-400 mx-auto animate-pulse" />
+                <h4 className="text-xs font-mono font-bold text-white leading-tight">{item.name}</h4>
+                <p className="text-[10px] text-slate-400 line-clamp-1">{item.category}</p>
+              </GlassCard>
+            ))}
+          </div>
+        </div>
 
       </div>
     </section>

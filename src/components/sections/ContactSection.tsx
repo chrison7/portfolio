@@ -65,6 +65,27 @@ export function ContactSection() {
                 Whether you have an inquiry about <strong className="text-cyan-300">CyberX (Friday)</strong>, security research, or potential career opportunities, feel free to reach out.
               </p>
 
+              {/* Currently Open For Availability */}
+              <div className="p-4 rounded-xl bg-slate-900/90 border border-cyan-500/30 space-y-2">
+                <div className="text-xs font-mono font-bold text-cyan-400 uppercase tracking-wider flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Currently Open For
+                </div>
+                <div className="grid grid-cols-2 gap-2 text-xs font-mono">
+                  <div className="flex items-center gap-1.5 text-slate-200">
+                    <span className="text-emerald-400 font-bold">✓</span> Internships
+                  </div>
+                  <div className="flex items-center gap-1.5 text-slate-200">
+                    <span className="text-emerald-400 font-bold">✓</span> Freelance
+                  </div>
+                  <div className="flex items-center gap-1.5 text-slate-200">
+                    <span className="text-emerald-400 font-bold">✓</span> Collaboration
+                  </div>
+                  <div className="flex items-center gap-1.5 text-slate-200">
+                    <span className="text-emerald-400 font-bold">✓</span> Open Source
+                  </div>
+                </div>
+              </div>
+
               {/* Direct Info List */}
               <div className="space-y-4 pt-2">
                 <div className="flex items-center gap-4 p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">

@@ -5,75 +5,81 @@
 [![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
-> A modern, glassmorphic portfolio showcasing **Cybersecurity Engineering**, **SOC Analysis**, **Penetration Testing**, and **Full-Stack Development**.
+> A production-ready, glassmorphic portfolio showcasing **Cybersecurity Engineering**, **SOC Operations**, **Penetration Testing**, and **Full-Stack Software Development**.
 
 ---
 
 ## 🎯 Overview
 
-This portfolio showcases the technical work, security tools, open-source repositories, and career journey of **Chrison Mathew Joju**. It highlights practical skills in Security Operations (SOC), Web Application Security, AI Security, and Full-Stack Web Development.
+This portfolio serves as an authentic technical showcase for **Chrison Mathew Joju**. Designed specifically for technical recruiters and security engineering teams (CrowdStrike, Palo Alto Networks, Microsoft, Google, Cisco, Deloitte), it provides deep technical breakdowns of personal security toolkits, live GitHub activity feeds, dedicated project case studies, and verified credentials.
 
-- **Live Demo**: [chrisonjoju.dev](https://chrisonjoju.dev)
-- **GitHub Repository**: [github.com/chrison7/portfolio](https://github.com/chrison7/portfolio)
-
----
-
-## ✨ Features
-
-- 🛡️ **CyberX (Friday) Flagship Showcase**: Dedicated architectural breakdown of personal AI-powered cybersecurity toolkit for automated vulnerability assessment and reconnaissance.
-- ⚡ **Interactive Command Palette (`Ctrl + K` / `Cmd + K`)**: Instant keyboard navigation across sections, external links, and repository shortcuts.
-- 📄 **Official Resume Viewer & PDF Downloader**: Built-in resume modal presenting education at Offenso Hackers Academy & Kristu Jayanti College with direct PDF download.
-- 🌐 **Verified Repositories Showcase**: Live open-source cards connecting directly to authentic GitHub repositories (`Hospital-Management-System`, `ayurveda_ai`, `portfolio`, `CyberX`).
-- 🎨 **Glassmorphism & Aurora UI**: Modern dark theme aesthetics powered by Three.js particle backgrounds and Framer Motion micro-animations.
+- **Live Site**: [chrisonjoju.dev](https://chrisonjoju.dev)
+- **GitHub Profile**: [github.com/chrison7](https://github.com/chrison7)
+- **Primary Repository**: [github.com/chrison7/portfolio](https://github.com/chrison7/portfolio)
 
 ---
 
-## 🛠️ Tech Stack
+## ✨ Features & Architecture
+
+- 🛡️ **CyberX (Friday) Flagship Showcase & Roadmap**: Detailed architectural analysis of a modular AI-powered Python cybersecurity toolkit with a 5-phase evolution roadmap.
+- 📁 **Dedicated Project Case Study Pages**: SSG prerendered routes (`/projects/cyberx`, `/projects/hospital-management-system`, `/projects/ayurveda-ai`, `/projects/portfolio`) featuring system architecture, challenges, lessons learned, and future enhancements.
+- 🖼️ **Interactive Screenshot Lightbox Gallery**: Modal image view with smooth transitions for deep project inspection.
+- ⚡ **Real GitHub API Activity Feed**: Live REST API ingestion showcasing authentic public repositories, star counts, fork metrics, and language breakdowns.
+- 📄 **Interactive Resume Modal & Verified PDF Download**: Direct access to the official resume (`/Chrison_Mathew_Joju_Resume.pdf`) and structured background breakdown.
+- 🚀 **SEO & Performance Engineering**: Built-in `sitemap.xml`, `robots.txt`, Schema.org `Person` JSON-LD metadata, and OpenGraph/Twitter card integration.
+
+---
+
+## 🛠️ Complete Tech Stack
 
 | Domain | Technologies |
 | :--- | :--- |
-| **Framework** | Next.js 16 (App Router), React 19 |
-| **Language** | TypeScript (Strict Type Checking) |
-| **Styling** | Tailwind CSS, Glassmorphism Design Tokens |
-| **Animations** | Framer Motion, Custom Canvas Particles |
-| **Icons & UI** | Lucide React, Custom SVG Icons |
-| **Deployment** | Vercel Platform |
+| **Languages** | Python, PHP, Java, JavaScript (ES6+), TypeScript, SQL, C++ |
+| **Frameworks & UI** | Next.js 16 (App Router), React 19, Tailwind CSS, Framer Motion, Three.js |
+| **Security & Pentesting** | Kali Linux, Burp Suite, Wireshark, Nmap, Scapy, Docker |
+| **Platforms & Practical Labs** | Hack The Box, TryHackMe, Cisco Networking Academy, Microsoft Learn |
+| **Databases & Tooling** | MySQL, Git, GitHub Actions, VS Code, Linux (Bash) |
 
 ---
 
-## 📁 Folder Structure
+## 📁 Directory Structure
 
 ```text
 d:/Protfolio/
 ├── public/
-│   ├── Chrison_Mathew_Joju_Resume.pdf  # Official Downloadable PDF Resume
-│   └── portrait.png                   # High-Resolution Headshot Portrait
+│   ├── Chrison_Mathew_Joju_Resume.pdf  # Official Downloadable PDF Resume (25.4 KB)
+│   └── portrait.png                   # High-Resolution Headshot Portrait (120.9 KB)
 ├── src/
 │   ├── app/
 │   │   ├── globals.css                # Global CSS & Glassmorphism Utilities
-│   │   ├── layout.tsx                 # Root Layout with Font & SEO Metadata
-│   │   └── page.tsx                   # Main Landing Page Assembly
+│   │   ├── layout.tsx font            # Root Layout, JSON-LD Schema & Metadata
+│   │   ├── page.tsx                   # Main Portfolio Landing Page
+│   │   ├── robots.ts                  # Search Engine Robots Configuration
+│   │   ├── sitemap.ts                 # Dynamic XML Sitemap Generator
+│   │   └── projects/
+│   │       └── [id]/
+│   │           └── page.tsx           # Dynamic SSG Project Case Study Route
 │   ├── components/
 │   │   ├── background/                # Aurora Background & Particle Canvas
 │   │   ├── icons/                     # SVG Social & Tech Icons
 │   │   ├── navigation/                # Navbar, Command Palette, Progress Bar
 │   │   ├── sections/                  # Hero, About, Skills, Featured, Projects, Timeline, Certifications, GitHub, Blog, Contact, Footer
-│   │   └── ui/                        # GlassCard, GlowingButton, Badge, ResumeModal
+│   │   └── ui/                        # GlassCard, GlowingButton, Badge, ResumeModal, ProjectGallery
 │   └── data/
-│       └── portfolioData.ts           # Centralized Portfolio Content & Repositories Schema
+│       └── portfolioData.ts           # Centralized Data Schema & Project Metadata
 ├── package.json
 └── README.md
 ```
 
 ---
 
-## 🚀 Getting Started Locally
+## 🚀 Local Development Setup
 
 ### Prerequisites
 - **Node.js**: v18.0.0 or higher
 - **npm**: v9.0.0 or higher
 
-### Installation
+### Step-by-Step Installation
 
 1. **Clone the repository**:
    ```bash
@@ -86,33 +92,33 @@ d:/Protfolio/
    npm install
    ```
 
-3. **Run the development server**:
+3. **Start development server**:
    ```bash
    npm run dev
    ```
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
-## ⚙️ Production Build & Quality Check
+## ⚙️ Production Build & Verification
 
-To run static type checking, ESLint rules, and build the production bundle:
+To run ESLint type-checking and compile the optimized production static bundle:
 
 ```bash
-# Run ESLint check
+# Run ESLint validation (0 errors, 0 warnings)
 npm run lint
 
-# Build optimized production bundle
+# Build production bundle with static prerendering
 npm run build
 ```
 
 ---
 
-## 👤 Author & Contact
+## 👤 Author & Contact Information
 
 **Chrison Mathew Joju**
-- **Role**: Aspiring SOC Analyst | Penetration Tester | Full-Stack Developer
+- **Target Roles**: SOC Analyst | Penetration Tester | AI Security Engineer
 - **Email**: [chrisonmj@gmail.com](mailto:chrisonmj@gmail.com)
 - **GitHub**: [github.com/chrison7](https://github.com/chrison7)
 - **LinkedIn**: [linkedin.com/in/chrisonjoju](https://linkedin.com/in/chrisonjoju)
@@ -122,4 +128,4 @@ npm run build
 
 ## 📜 License
 
-This project is licensed under the [MIT License](LICENSE).
+This project is open-source and licensed under the [MIT License](LICENSE).

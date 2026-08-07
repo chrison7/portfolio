@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { motion } from "framer-motion";
 import { Award, ShieldCheck, ExternalLink, CheckCircle2 } from "lucide-react";
 import { CERTIFICATIONS } from "@/data/portfolioData";
 import { GlassCard } from "@/components/ui/GlassCard";
@@ -21,18 +22,22 @@ export function CertificationsSection() {
             Certifications & <span className="bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">Badges</span>
           </h2>
           <p className="text-slate-400 text-sm sm:text-base font-sans">
-            Industry-recognized credentials from Microsoft, Cisco, Google, Oracle, TryHackMe, and Hack The Box.
+            Industry-recognized credentials from Microsoft, Cisco, Google, SAP, TryHackMe, and Hack The Box.
           </p>
         </div>
 
         {/* Certifications Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {CERTIFICATIONS.map((cert) => (
-            <GlassCard
+            <motion.div
               key={cert.id}
-              glowColor="cyan"
-              className="p-6 space-y-5 flex flex-col justify-between group hover:border-cyan-400/60"
+              whileHover={{ y: -5, scale: 1.015 }}
+              transition={{ duration: 0.25 }}
             >
+              <GlassCard
+                glowColor="cyan"
+                className="p-6 space-y-5 flex flex-col justify-between group hover:border-cyan-400/60 shadow-[0_0_20px_rgba(0,229,255,0.1)] hover:shadow-[0_0_30px_rgba(0,229,255,0.25)] transition-all h-full"
+              >
               <div className="space-y-4">
                 {/* Header Icon + Issuer */}
                 <div className="flex items-center justify-between">
@@ -80,6 +85,7 @@ export function CertificationsSection() {
               </div>
 
             </GlassCard>
+          </motion.div>
           ))}
         </div>
 

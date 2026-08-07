@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Download, X, Check, FileText, Mail, Phone, MapPin, Award, Terminal, Shield, GraduationCap, Briefcase, ExternalLink, Globe } from "lucide-react";
+import { Download, X, Check, FileText, Mail, MapPin, Award, Terminal, Shield, GraduationCap, Briefcase, ExternalLink, Globe } from "lucide-react";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 import { GlowingButton } from "@/components/ui/GlowingButton";
 import { GithubIcon } from "@/components/icons/GithubIcon";
@@ -120,14 +120,6 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                     {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Mail className="w-3.5 h-3.5 text-cyan-400" />}
                     <span>{copied ? "Copied!" : PERSONAL_INFO.email}</span>
                   </button>
-
-                  <a
-                    href="tel:8075169589"
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-cyan-300"
-                  >
-                    <Phone className="w-3.5 h-3.5 text-cyan-400" />
-                    <span>8075169589</span>
-                  </a>
 
                   <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300">
                     <MapPin className="w-3.5 h-3.5 text-cyan-400" />

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Sparkles, Terminal, ExternalLink, CheckCircle2, Mic, Bot, Brain } from "lucide-react";
 import { GithubIcon } from "@/components/icons/GithubIcon";
-import { FEATURED_PROJECT } from "@/data/portfolioData";
+import { FEATURED_PROJECT, CYBERX_ROADMAP } from "@/data/portfolioData";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { GlowingButton } from "@/components/ui/GlowingButton";
 import { Badge } from "@/components/ui/Badge";
@@ -197,8 +197,57 @@ export function FeaturedProject() {
             </div>
 
           </div>
-
         </GlassCard>
+
+        {/* CyberX Development Roadmap Vertical Timeline */}
+        <div className="mt-16 pt-12 border-t border-slate-800/80 space-y-8">
+          <div className="text-center space-y-2">
+            <h4 className="text-xs font-mono font-bold text-cyan-400 uppercase tracking-widest flex items-center justify-center gap-2">
+              <Terminal className="w-4 h-4" /> Development Roadmap
+            </h4>
+            <h3 className="text-2xl font-bold font-heading text-white">
+              CyberX Architecture Evolution
+            </h3>
+          </div>
+
+          <div className="relative max-w-4xl mx-auto pl-6 sm:pl-8 border-l-2 border-slate-800 space-y-8">
+            {CYBERX_ROADMAP.map((item, idx) => (
+              <div key={idx} className="relative group">
+                {/* Status Dot */}
+                <div
+                  className={`absolute -left-[31px] sm:-left-[39px] top-0 w-5 h-5 rounded-full border-2 flex items-center justify-center text-[10px] font-bold font-mono transition-all ${
+                    item.status === "completed"
+                      ? "bg-emerald-500/20 border-emerald-400 text-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.4)]"
+                      : item.status === "current"
+                      ? "bg-cyan-500/20 border-cyan-400 text-cyan-400 animate-pulse shadow-[0_0_10px_rgba(0,229,255,0.4)]"
+                      : "bg-slate-900 border-slate-700 text-slate-500"
+                  }`}
+                >
+                  {item.status === "completed" ? "✓" : idx + 1}
+                </div>
+
+                <GlassCard className="p-5 space-y-2 border-slate-800/80 group-hover:border-cyan-500/40">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-mono font-bold text-cyan-400">{item.version}</span>
+                    <span
+                      className={`text-[10px] font-mono px-2 py-0.5 rounded uppercase font-bold border ${
+                        item.status === "completed"
+                          ? "bg-emerald-950/80 text-emerald-400 border-emerald-500/30"
+                          : item.status === "current"
+                          ? "bg-cyan-950/80 text-cyan-400 border-cyan-500/30"
+                          : "bg-slate-900 text-slate-400 border-slate-700"
+                      }`}
+                    >
+                      {item.status}
+                    </span>
+                  </div>
+                  <h5 className="text-base font-bold font-heading text-white">{item.title}</h5>
+                  <p className="text-xs font-sans text-slate-300 leading-relaxed">{item.description}</p>
+                </GlassCard>
+              </div>
+            ))}
+          </div>
+        </div>
 
       </div>
     </section>

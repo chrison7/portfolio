@@ -84,6 +84,18 @@ export function ExperienceTimeline() {
                         {item.description}
                       </p>
 
+                      {/* Impact Bullets if available */}
+                      {item.impactBullets && item.impactBullets.length > 0 && (
+                        <ul className="space-y-1.5 pt-1 font-sans text-xs text-slate-300">
+                          {item.impactBullets.map((bullet, bulletIdx) => (
+                            <li key={bulletIdx} className="flex items-start gap-2">
+                              <span className="text-cyan-400 font-bold">•</span>
+                              <span>{bullet}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+
                       {/* Badges */}
                       <div className="flex flex-wrap gap-1.5 pt-2">
                         {item.badges.map((b, bIdx) => (

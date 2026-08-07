@@ -59,11 +59,40 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Chrison Mathew Joju",
+    "jobTitle": "Aspiring SOC Analyst | Penetration Tester | Full-Stack Developer",
+    "url": "https://chrisonjoju.dev",
+    "sameAs": [
+      "https://github.com/chrison7",
+      "https://linkedin.com/in/chrisonjoju",
+      "https://www.instagram.com/x_hris.7"
+    ],
+    "knowsAbout": [
+      "Cybersecurity",
+      "SOC Operations",
+      "Penetration Testing",
+      "AI Security",
+      "Full-Stack Web Development",
+      "Python",
+      "PHP",
+      "Next.js"
+    ]
+  };
+
   return (
     <html
       lang="en"
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} scroll-smooth dark`}
     >
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body className="bg-[#050816] text-white min-h-screen relative font-sans selection:bg-cyan-500/30 selection:text-cyan-300 antialiased">
         <AuroraBackground />
         <FloatingParticles />

@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { Sparkles } from "lucide-react";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 
 export function FooterSection() {
@@ -19,30 +18,34 @@ export function FooterSection() {
                 </div>
               </div>
               <span className="font-heading font-bold text-base text-white tracking-tight">
-                Chrison Mathew Joju
+                Designed & Developed by Chrison Mathew Joju
               </span>
             </div>
             <p className="text-xs font-mono text-slate-400">
-              Aspiring SOC Analyst • Penetration Tester • Full-Stack Developer
+              Cybersecurity • Full-Stack Development • AI Security
             </p>
           </div>
 
           {/* Center Copyright */}
           <div className="text-xs font-mono text-slate-400 space-y-1">
             <div>
-              Designed & Engineered with <Sparkles className="w-3.5 h-3.5 inline text-cyan-400 mx-1" /> by{" "}
-              <span className="text-cyan-300 font-bold">{PERSONAL_INFO.name}</span>
+              Designed & Developed by <span className="text-cyan-300 font-bold">{PERSONAL_INFO.name}</span>
             </div>
             <div className="text-slate-500">
-              © {new Date().getFullYear()} All Rights Reserved. Built with Next.js 15, Tailwind & Framer Motion.
+              Built with Next.js, TypeScript, TailwindCSS & Framer Motion. Deployed on Vercel.
             </div>
           </div>
 
-          {/* Right Status Indicator */}
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-[11px] font-mono text-cyan-300">
+          {/* Right Action Link */}
+          <a
+            href="https://github.com/chrison7/portfolio"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-[11px] font-mono text-cyan-300 hover:border-cyan-400 transition-all"
+          >
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>CyberX Engine Active</span>
-          </div>
+            <span>GitHub Repository</span>
+          </a>
 
         </div>
       </div>

@@ -1,14 +1,44 @@
 "use client";
 
-import React from "react";
-import { Code2, ExternalLink, ShieldCheck } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { Code2, ExternalLink, ShieldCheck, Star, GitFork, Calendar } from "lucide-react";
 import { GithubIcon } from "@/components/icons/GithubIcon";
 import { GITHUB_STATS } from "@/data/portfolioData";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Badge } from "@/components/ui/Badge";
 import { GlowingButton } from "@/components/ui/GlowingButton";
 
+interface ApiRepo {
+  id: number;
+  name: string;
+  description: string;
+  html_url: string;
+  stargazers_count: number;
+  forks_count: number;
+  language: string;
+  updated_at: string;
+}
+
 export function GithubSection() {
+  const [repos, setRepos] = useState<ApiRepo[]>([]);
+
+  useEffect(() => {
+    async function fetchRepos() {
+      try {
+        const res = await fetch("https://api.github.com/users/chrison7/repos?sort=updated&per_page=6");
+        if (res.ok) {
+          const data: ApiRepo[] = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            setRepos(data);
+          }
+        }
+      } catch (err) {
+        console.error("Error fetching GitHub repos:", err);
+      }
+    }
+    fetchRepos();
+  }, []);
+
   return (
     <section id="github" className="py-24 relative z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -19,10 +49,10 @@ export function GithubSection() {
             Open Source & Repositories
           </Badge>
           <h2 className="text-3xl sm:text-5xl font-black font-heading tracking-tight text-white uppercase">
-            GitHub <span className="bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">Profile</span>
+            GitHub <span className="bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">Activity</span>
           </h2>
           <p className="text-slate-400 text-sm sm:text-base font-sans">
-            Public repositories, full-stack projects, AI cybersecurity tools, and active codebases.
+            Real-time public repositories, full-stack web applications, cybersecurity toolkits, and active codebases.
           </p>
         </div>
 
@@ -74,49 +104,70 @@ export function GithubSection() {
         {/* Public Repositories Grid */}
         <div>
           <h3 className="text-lg font-bold font-heading text-white mb-6 flex items-center gap-2">
-            <Code2 className="w-4 h-4 text-cyan-400" /> Key Public Repositories
+            <Code2 className="w-4 h-4 text-cyan-400" /> Latest Public Repositories
           </h3>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {GITHUB_STATS.pinnedRepos.map((repo, idx) => (
+            {(repos.length > 0 ? repos : GITHUB_STATS.pinnedRepos.map((r, i) => ({
+              id: i,
+              name: r.name,
+              description: r.description,
+              html_url: r.url,
+              stargazers_count: 0,
+              forks_count: 0,
+              language: r.language,
+              updated_at: new Date().toISOString()
+            }))).map((repo) => (
               <GlassCard
-                key={idx}
+                key={repo.id || repo.name}
                 glowColor="cyan"
                 className="p-6 space-y-4 group hover:border-cyan-400/60 flex flex-col justify-between"
               >
                 <div className="space-y-3">
-                  <div className="flex items-start justify-between">
+                  <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <GithubIcon className="w-4 h-4 text-cyan-400" />
+                      <GithubIcon className="w-4 h-4 text-cyan-400 shrink-0" />
                       <a
-                        href={repo.url}
+                        href={repo.html_url}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-base font-bold font-mono text-white group-hover:text-cyan-300 transition-colors flex items-center gap-1.5"
                       >
-                        <span>{repo.name}</span>
-                        <ExternalLink className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100" />
+                        <span className="line-clamp-1">{repo.name}</span>
+                        <ExternalLink className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 shrink-0" />
                       </a>
                     </div>
-                    <span className="text-[10px] font-mono px-2.5 py-0.5 rounded bg-slate-900 text-cyan-300 border border-slate-800">
-                      {repo.language}
-                    </span>
+                    {repo.language && (
+                      <span className="text-[10px] font-mono px-2.5 py-0.5 rounded bg-slate-900 text-cyan-300 border border-slate-800 shrink-0">
+                        {repo.language}
+                      </span>
+                    )}
                   </div>
 
-                  <p className="text-xs text-slate-300 font-sans leading-relaxed">
-                    {repo.description}
+                  <p className="text-xs text-slate-300 font-sans leading-relaxed line-clamp-2">
+                    {repo.description || "Open-source codebase by Chrison Mathew Joju"}
                   </p>
                 </div>
 
                 <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
-                  <span className="text-slate-500">github.com/chrison7/{repo.name}</span>
+                  <div className="flex items-center gap-3">
+                    <span className="flex items-center gap-1 text-slate-400">
+                      <Star className="w-3.5 h-3.5 text-amber-400" /> {repo.stargazers_count}
+                    </span>
+                    <span className="flex items-center gap-1 text-slate-400">
+                      <GitFork className="w-3.5 h-3.5 text-purple-400" /> {repo.forks_count}
+                    </span>
+                    <span className="flex items-center gap-1 text-slate-500 text-[10px] hidden sm:flex">
+                      <Calendar className="w-3 h-3" /> {new Date(repo.updated_at).toLocaleDateString("en-US", { month: "short", year: "numeric" })}
+                    </span>
+                  </div>
                   <a
-                    href={repo.url}
+                    href={repo.html_url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-cyan-400 hover:underline flex items-center gap-1"
                   >
-                    <span>View Code</span>
+                    <span>Code</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>

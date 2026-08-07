@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion } from "framer-motion";
 import { Code2, ExternalLink } from "lucide-react";
 import { GithubIcon } from "@/components/icons/GithubIcon";
 import { PROJECTS } from "@/data/portfolioData";
@@ -53,11 +54,15 @@ export function ProjectsGrid() {
         {/* Projects Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredProjects.map((project) => (
-            <GlassCard
+            <motion.div
               key={project.id}
-              glowColor="cyan"
-              className="flex flex-col justify-between p-6 space-y-6 group hover:border-cyan-400/60"
+              whileHover={{ y: -6, scale: 1.015 }}
+              transition={{ duration: 0.25 }}
             >
+              <GlassCard
+                glowColor="cyan"
+                className="flex flex-col justify-between p-6 space-y-6 group hover:border-cyan-400/60 shadow-[0_0_20px_rgba(0,229,255,0.1)] hover:shadow-[0_0_30px_rgba(0,229,255,0.25)] transition-all duration-300 h-full"
+              >
               <div className="space-y-4">
                 {/* Visual Thumbnail */}
                 <div className="relative h-48 rounded-xl overflow-hidden bg-slate-900 border border-slate-800">
@@ -74,6 +79,15 @@ export function ProjectsGrid() {
                       {project.category}
                     </span>
                   </div>
+
+                  {/* Status Badge Overlay */}
+                  {project.status && (
+                    <div className="absolute top-3 right-3">
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-slate-950/90 text-emerald-400 border border-emerald-500/40 backdrop-blur-md">
+                        {project.status}
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Title & Description */}
@@ -100,25 +114,46 @@ export function ProjectsGrid() {
               </div>
 
               {/* Action Links */}
-              <div className="flex items-center justify-between pt-4 border-t border-slate-800/80">
-                <button
-                  onClick={() => window.open(project.githubUrl, "_blank")}
-                  className="flex items-center gap-2 text-xs font-mono text-slate-300 hover:text-cyan-300 transition-colors cursor-pointer"
+              <div className="flex items-center justify-between pt-4 border-t border-slate-800/80 gap-2">
+                <a
+                  href={`/projects/${project.id}`}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-xs font-mono text-cyan-300 hover:bg-cyan-500/20 transition-all"
                 >
-                  <GithubIcon className="w-4 h-4 text-cyan-400" />
-                  <span>Code Repo</span>
-                </button>
+                  <span>Case Study</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
 
-                <button
-                  onClick={() => window.open(project.demoUrl, "_blank")}
-                  className="flex items-center gap-1.5 text-xs font-mono text-purple-300 hover:text-purple-200 transition-colors cursor-pointer"
-                >
-                  <span>Live Demo</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </button>
+                <div className="flex items-center gap-3">
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1.5 text-xs font-mono text-slate-300 hover:text-cyan-300 transition-colors"
+                      title="View GitHub Repository"
+                    >
+                      <GithubIcon className="w-4 h-4 text-cyan-400" />
+                      <span className="hidden sm:inline">Code</span>
+                    </a>
+                  )}
+
+                  {project.demoUrl ? (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1 text-xs font-mono text-purple-300 hover:text-purple-200 transition-colors"
+                      title="View Live Demo"
+                    >
+                      <span>Demo</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  ) : null}
+                </div>
               </div>
 
             </GlassCard>
+          </motion.div>
           ))}
         </div>
 

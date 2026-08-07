@@ -7,9 +7,9 @@ import { PERSONAL_INFO } from "@/data/portfolioData";
 import { GlowingButton } from "@/components/ui/GlowingButton";
 
 interface NavbarProps {
-  onOpenCommandPalette: () => void;
-  onOpenResumeModal: () => void;
-  activeSection: string;
+  onOpenCommandPalette?: () => void;
+  onOpenResumeModal?: () => void;
+  activeSection?: string;
 }
 
 export function Navbar({ onOpenCommandPalette, onOpenResumeModal, activeSection }: NavbarProps) {
@@ -115,7 +115,7 @@ export function Navbar({ onOpenCommandPalette, onOpenResumeModal, activeSection 
           <div className="flex items-center gap-2.5">
             {/* Command Palette Trigger */}
             <button
-              onClick={onOpenCommandPalette}
+              onClick={() => onOpenCommandPalette?.()}
               className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/80 border border-cyan-500/30 text-xs font-mono text-slate-300 hover:text-cyan-300 hover:border-cyan-400 hover:shadow-[0_0_15px_rgba(0,229,255,0.25)] transition-all cursor-pointer"
             >
               <Search className="w-3.5 h-3.5 text-cyan-400" />
@@ -130,7 +130,7 @@ export function Navbar({ onOpenCommandPalette, onOpenResumeModal, activeSection 
               variant="primary"
               size="sm"
               icon={<FileText className="w-3.5 h-3.5" />}
-              onClick={onOpenResumeModal}
+              onClick={() => (onOpenResumeModal ? onOpenResumeModal() : window.open("/Chrison_Mathew_Joju_Resume.pdf", "_blank"))}
               className="hidden sm:inline-flex"
             >
               Resume
@@ -139,7 +139,7 @@ export function Navbar({ onOpenCommandPalette, onOpenResumeModal, activeSection 
             {/* Mobile Hamburger Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white"
+              className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white sm:hidden cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -147,25 +147,21 @@ export function Navbar({ onOpenCommandPalette, onOpenResumeModal, activeSection 
         </div>
       </div>
 
-      {/* Mobile Drawer Overlay */}
+      {/* Mobile Drawer Menu */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-[#0A0F24]/95 backdrop-blur-2xl border-b border-cyan-500/30 overflow-hidden"
+            className="sm:hidden bg-[#0A0F24]/95 border-b border-cyan-500/30 backdrop-blur-2xl overflow-hidden px-4 py-6 space-y-4"
           >
-            <div className="px-4 pt-3 pb-6 space-y-2">
+            <div className="flex flex-col space-y-2">
               {navLinks.map((link) => (
                 <button
                   key={link.id}
                   onClick={() => scrollToSection(link.id)}
-                  className={`w-full text-left px-4 py-3 rounded-xl text-sm font-mono flex items-center justify-between ${
-                    activeSection === link.id
-                      ? "bg-cyan-500/20 text-cyan-300 font-bold border border-cyan-500/40"
-                      : "text-slate-300 hover:bg-slate-900"
-                  }`}
+                  className="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-slate-800/80 text-sm font-mono text-slate-200 hover:text-cyan-300 hover:border-cyan-500/40 text-left transition-all"
                 >
                   <span>{link.label}</span>
                   <Sparkles className="w-3.5 h-3.5 text-cyan-400 opacity-60" />
@@ -179,7 +175,11 @@ export function Navbar({ onOpenCommandPalette, onOpenResumeModal, activeSection 
                   icon={<FileText className="w-4 h-4" />}
                   onClick={() => {
                     setMobileMenuOpen(false);
-                    onOpenResumeModal();
+                    if (onOpenResumeModal) {
+                      onOpenResumeModal();
+                    } else {
+                      window.open("/Chrison_Mathew_Joju_Resume.pdf", "_blank");
+                    }
                   }}
                   className="w-full"
                 >
