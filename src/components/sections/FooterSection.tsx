@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Terminal, Shield, Heart, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 
 export function FooterSection() {
@@ -23,7 +23,7 @@ export function FooterSection() {
               </span>
             </div>
             <p className="text-xs font-mono text-slate-400">
-              AI Engineer • Cybersecurity Specialist • B.Sc. Math & CS
+              Aspiring SOC Analyst • Penetration Tester • Full-Stack Developer
             </p>
           </div>
 

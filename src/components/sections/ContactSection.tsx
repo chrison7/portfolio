@@ -47,7 +47,7 @@ export function ContactSection() {
             Let&apos;s Connect & <span className="bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">Collaborate</span>
           </h2>
           <p className="text-slate-400 text-sm sm:text-base font-sans">
-            Open for AI engineering roles, cybersecurity consultations, project research, and full stack projects.
+            Open for SOC Analyst roles, Penetration Tester internships, AI Security opportunities, and security consultations.
           </p>
         </div>
 

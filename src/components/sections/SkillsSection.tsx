@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Cpu, Brain, ShieldAlert, Code2, Wrench, Terminal, Sparkles, Zap, Lock, Database, Layers, Globe } from "lucide-react";
+import { Cpu, Brain, ShieldAlert, Code2, Wrench, Zap } from "lucide-react";
 import { SKILL_CATEGORIES } from "@/data/portfolioData";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Badge } from "@/components/ui/Badge";

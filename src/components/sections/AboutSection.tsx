@@ -1,9 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
-import { User, GraduationCap, ShieldAlert, Cpu, Sparkles, Binary, CheckCircle2, ArrowUpRight } from "lucide-react";
-import { PERSONAL_INFO } from "@/data/portfolioData";
+import { User, GraduationCap, ShieldAlert, Cpu, Sparkles, Binary, CheckCircle2 } from "lucide-react";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Badge } from "@/components/ui/Badge";
 
@@ -61,18 +59,12 @@ export function AboutSection() {
               {/* Profile Image Wrapper */}
               <div className="relative w-48 h-48 mx-auto mb-6 rounded-2xl overflow-hidden p-1 bg-gradient-to-tr from-cyan-500 via-purple-500 to-sky-400 shadow-[0_0_30px_rgba(0,229,255,0.3)]">
                 <div className="w-full h-full rounded-[14px] bg-[#050816] flex flex-col items-center justify-center relative overflow-hidden group-hover:scale-105 transition-transform duration-500">
-                  
-                  {/* Cyber Pattern Visual */}
-                  <div className="absolute inset-0 opacity-40 bg-[radial-gradient(#00E5FF_1px,transparent_1px)] [background-size:16px_16px]" />
-                  
-                  {/* Avatar Initials / Visual Icon */}
-                  <div className="relative z-10 w-24 h-24 rounded-full bg-gradient-to-br from-cyan-500/20 to-purple-600/30 border border-cyan-400/40 flex items-center justify-center font-heading font-black text-3xl text-cyan-300 shadow-[0_0_20px_rgba(0,229,255,0.4)]">
-                    {PERSONAL_INFO.initials}
-                  </div>
-
-                  <span className="relative z-10 text-xs font-mono text-cyan-300 font-bold mt-3">
-                    CHRISON M. JOJU
-                  </span>
+                  <img
+                    src="/portrait.png"
+                    alt="Chrison Mathew Joju"
+                    className="w-full h-full object-cover object-center"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#050816] via-transparent to-transparent opacity-40" />
                 </div>
               </div>
 
@@ -95,26 +87,34 @@ export function AboutSection() {
             <GlassCard className="p-8 space-y-4 border-slate-800/80">
               <h3 className="text-2xl font-bold font-heading text-white flex items-center gap-3">
                 <Sparkles className="w-6 h-6 text-cyan-400" />
-                Innovating at the Intersection of AI & Cyber Defense
+                About Me
               </h3>
               
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-sans">
-                I&apos;m <strong className="text-cyan-300 font-semibold">Chrison Mathew Joju</strong>, a B.Sc. Mathematics & Computer Science student passionate about Artificial Intelligence, Cybersecurity, Ethical Hacking, and Full Stack Development.
+                I am a Cybersecurity and Full-Stack Development student passionate about building secure, scalable, and intelligent software solutions. My interests span Security Operations (SOC), Penetration Testing, AI Security, Secure Application Development, and Cybersecurity Automation.
               </p>
 
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-sans">
-                Currently building <strong className="text-purple-300 font-semibold">CyberX (Friday)</strong>, my personal cybersecurity toolkit, while continuously improving my cybersecurity and software engineering skills through real-world projects.
+                Currently, I am pursuing a B.Sc. in Mathematics & Computer Science alongside an Advanced Diploma in Information Security, where I continuously strengthen my practical skills through hands-on labs, real-world projects, and cybersecurity research.
+              </p>
+
+              <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-sans">
+                My flagship project, CyberX (Friday), is an AI-powered cybersecurity toolkit designed to automate reconnaissance, vulnerability assessment, security auditing, and defensive security workflows. Through this project, I combine software engineering, artificial intelligence, and cybersecurity into practical solutions.
+              </p>
+
+              <p className="text-cyan-300 text-sm sm:text-base leading-relaxed font-sans font-semibold">
+                I am actively seeking opportunities where I can contribute, learn, and grow as a SOC Analyst, Penetration Tester, and AI Security Engineer while building technologies that improve digital security.
               </p>
 
               <div className="pt-4 border-t border-slate-800/80 flex flex-wrap items-center gap-3 text-xs font-mono text-slate-400">
                 <span className="flex items-center gap-1.5 text-cyan-400">
-                  <CheckCircle2 className="w-4 h-4 text-cyan-400" /> AI Systems
+                  <CheckCircle2 className="w-4 h-4 text-cyan-400" /> SOC Monitoring
                 </span>
                 <span className="flex items-center gap-1.5 text-purple-400">
-                  <CheckCircle2 className="w-4 h-4 text-purple-400" /> Ethical Hacking
+                  <CheckCircle2 className="w-4 h-4 text-purple-400" /> Penetration Testing
                 </span>
                 <span className="flex items-center gap-1.5 text-emerald-400">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Full Stack Web
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400" /> AI Security
                 </span>
               </div>
             </GlassCard>

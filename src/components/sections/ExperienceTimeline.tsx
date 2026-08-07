@@ -1,8 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
-import { Clock, CheckCircle, ArrowDown, Sparkles, Award } from "lucide-react";
+import { Clock } from "lucide-react";
 import { EXPERIENCE_TIMELINE } from "@/data/portfolioData";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Badge } from "@/components/ui/Badge";

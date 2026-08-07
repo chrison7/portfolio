@@ -1,36 +1,125 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Chrison Mathew Joju — Cybersecurity & Full-Stack Portfolio
 
-## Getting Started
+[![Next.js](https://img.shields.io/badge/Next.js-16.3-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
+[![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
-First, run the development server:
+> A modern, glassmorphic portfolio showcasing **Cybersecurity Engineering**, **SOC Analysis**, **Penetration Testing**, and **Full-Stack Development**.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## 🎯 Overview
+
+This portfolio showcases the technical work, security tools, open-source repositories, and career journey of **Chrison Mathew Joju**. It highlights practical skills in Security Operations (SOC), Web Application Security, AI Security, and Full-Stack Web Development.
+
+- **Live Demo**: [chrisonjoju.dev](https://chrisonjoju.dev)
+- **GitHub Repository**: [github.com/chrison7/portfolio](https://github.com/chrison7/portfolio)
+
+---
+
+## ✨ Features
+
+- 🛡️ **CyberX (Friday) Flagship Showcase**: Dedicated architectural breakdown of personal AI-powered cybersecurity toolkit for automated vulnerability assessment and reconnaissance.
+- ⚡ **Interactive Command Palette (`Ctrl + K` / `Cmd + K`)**: Instant keyboard navigation across sections, external links, and repository shortcuts.
+- 📄 **Official Resume Viewer & PDF Downloader**: Built-in resume modal presenting education at Offenso Hackers Academy & Kristu Jayanti College with direct PDF download.
+- 🌐 **Verified Repositories Showcase**: Live open-source cards connecting directly to authentic GitHub repositories (`Hospital-Management-System`, `ayurveda_ai`, `portfolio`, `CyberX`).
+- 🎨 **Glassmorphism & Aurora UI**: Modern dark theme aesthetics powered by Three.js particle backgrounds and Framer Motion micro-animations.
+
+---
+
+## 🛠️ Tech Stack
+
+| Domain | Technologies |
+| :--- | :--- |
+| **Framework** | Next.js 16 (App Router), React 19 |
+| **Language** | TypeScript (Strict Type Checking) |
+| **Styling** | Tailwind CSS, Glassmorphism Design Tokens |
+| **Animations** | Framer Motion, Custom Canvas Particles |
+| **Icons & UI** | Lucide React, Custom SVG Icons |
+| **Deployment** | Vercel Platform |
+
+---
+
+## 📁 Folder Structure
+
+```text
+d:/Protfolio/
+├── public/
+│   ├── Chrison_Mathew_Joju_Resume.pdf  # Official Downloadable PDF Resume
+│   └── portrait.png                   # High-Resolution Headshot Portrait
+├── src/
+│   ├── app/
+│   │   ├── globals.css                # Global CSS & Glassmorphism Utilities
+│   │   ├── layout.tsx                 # Root Layout with Font & SEO Metadata
+│   │   └── page.tsx                   # Main Landing Page Assembly
+│   ├── components/
+│   │   ├── background/                # Aurora Background & Particle Canvas
+│   │   ├── icons/                     # SVG Social & Tech Icons
+│   │   ├── navigation/                # Navbar, Command Palette, Progress Bar
+│   │   ├── sections/                  # Hero, About, Skills, Featured, Projects, Timeline, Certifications, GitHub, Blog, Contact, Footer
+│   │   └── ui/                        # GlassCard, GlowingButton, Badge, ResumeModal
+│   └── data/
+│       └── portfolioData.ts           # Centralized Portfolio Content & Repositories Schema
+├── package.json
+└── README.md
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚀 Getting Started Locally
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Prerequisites
+- **Node.js**: v18.0.0 or higher
+- **npm**: v9.0.0 or higher
 
-## Learn More
+### Installation
 
-To learn more about Next.js, take a look at the following resources:
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/chrison7/portfolio.git
+   cd portfolio
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
 
-## Deploy on Vercel
+4. Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## ⚙️ Production Build & Quality Check
+
+To run static type checking, ESLint rules, and build the production bundle:
+
+```bash
+# Run ESLint check
+npm run lint
+
+# Build optimized production bundle
+npm run build
+```
+
+---
+
+## 👤 Author & Contact
+
+**Chrison Mathew Joju**
+- **Role**: Aspiring SOC Analyst | Penetration Tester | Full-Stack Developer
+- **Email**: [chrisonmj@gmail.com](mailto:chrisonmj@gmail.com)
+- **GitHub**: [github.com/chrison7](https://github.com/chrison7)
+- **LinkedIn**: [linkedin.com/in/chrisonjoju](https://linkedin.com/in/chrisonjoju)
+- **Instagram**: [instagram.com/x_hris.7](https://www.instagram.com/x_hris.7)
+
+---
+
+## 📜 License
+
+This project is licensed under the [MIT License](LICENSE).

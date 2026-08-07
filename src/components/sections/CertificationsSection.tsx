@@ -1,14 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { Award, ShieldCheck, ExternalLink, CheckCircle2, Terminal } from "lucide-react";
-import { CERTIFICATIONS, Certification } from "@/data/portfolioData";
+import React from "react";
+import { Award, ShieldCheck, ExternalLink, CheckCircle2 } from "lucide-react";
+import { CERTIFICATIONS } from "@/data/portfolioData";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Badge } from "@/components/ui/Badge";
 
 export function CertificationsSection() {
-  const [selectedCert, setSelectedCert] = useState<Certification | null>(null);
 
   return (
     <section id="certifications" className="py-24 relative z-10">
@@ -62,12 +60,6 @@ export function CertificationsSection() {
                 <h3 className="text-base font-bold font-heading text-white group-hover:text-cyan-300 transition-colors">
                   {cert.name}
                 </h3>
-
-                {/* Credential ID */}
-                <div className="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800/80 flex items-center justify-between text-xs font-mono">
-                  <span className="text-slate-400">ID:</span>
-                  <span className="text-cyan-300 font-bold">{cert.credentialId}</span>
-                </div>
               </div>
 
               {/* Verify Link */}

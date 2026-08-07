@@ -1,18 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { Code2, ExternalLink, Sparkles, Filter } from "lucide-react";
+import { Code2, ExternalLink } from "lucide-react";
 import { GithubIcon } from "@/components/icons/GithubIcon";
-import { PROJECTS, Project } from "@/data/portfolioData";
+import { PROJECTS } from "@/data/portfolioData";
 import { GlassCard } from "@/components/ui/GlassCard";
-import { GlowingButton } from "@/components/ui/GlowingButton";
 import { Badge } from "@/components/ui/Badge";
 
 export function ProjectsGrid() {
   const [selectedFilter, setSelectedFilter] = useState<string>("All");
 
-  const categories = ["All", "Mobile Security", "Security Engineering", "AI & Web App", "Cryptography & Security", "Network Engineering", "Creative Web Design", "System Administration"];
+  const categories = ["All", "In Development", "Full-Stack Web App", "AI & Web App", "Creative Web Design"];
 
   const filteredProjects = selectedFilter === "All"
     ? PROJECTS
@@ -31,7 +29,7 @@ export function ProjectsGrid() {
             Projects <span className="bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">Gallery</span>
           </h2>
           <p className="text-slate-400 text-sm sm:text-base font-sans">
-            Real-world applications spanning AI engineering, mobile security, network audits, and cryptographic software.
+            Full-stack web applications, AI platforms, cybersecurity toolkits, and interactive web designs.
           </p>
         </div>
 
@@ -54,7 +52,7 @@ export function ProjectsGrid() {
 
         {/* Projects Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((project, idx) => (
+          {filteredProjects.map((project) => (
             <GlassCard
               key={project.id}
               glowColor="cyan"

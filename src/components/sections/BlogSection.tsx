@@ -2,11 +2,10 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FileText, Clock, ArrowRight, X, Sparkles, User, Tag } from "lucide-react";
+import { FileText, Clock, ArrowRight, X } from "lucide-react";
 import { BLOG_POSTS, BlogPost } from "@/data/portfolioData";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Badge } from "@/components/ui/Badge";
-import { GlowingButton } from "@/components/ui/GlowingButton";
 
 export function BlogSection() {
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);

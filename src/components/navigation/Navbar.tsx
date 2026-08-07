@@ -79,7 +79,7 @@ export function Navbar({ onOpenCommandPalette, onOpenResumeModal, activeSection 
                 Chrison Mathew Joju
               </div>
               <div className="text-[10px] font-mono text-cyan-400 tracking-wider flex items-center gap-1">
-                <Terminal className="w-2.5 h-2.5" /> AI & Security Specialist
+                <Terminal className="w-2.5 h-2.5" /> SOC & Security Specialist
               </div>
             </div>
           </button>

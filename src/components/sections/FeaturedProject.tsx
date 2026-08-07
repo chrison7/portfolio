@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { Sparkles, Terminal, ExternalLink, Cpu, CheckCircle2, Mic, Bot, Brain, Play } from "lucide-react";
+import { Sparkles, Terminal, ExternalLink, CheckCircle2, Mic, Bot, Brain } from "lucide-react";
 import { GithubIcon } from "@/components/icons/GithubIcon";
 import { FEATURED_PROJECT } from "@/data/portfolioData";
 import { GlassCard } from "@/components/ui/GlassCard";

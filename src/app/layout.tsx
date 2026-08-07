@@ -25,23 +25,23 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Chrison Mathew Joju — Cybersecurity Enthusiast & Full-Stack Developer",
-  description: "Portfolio of Chrison Mathew Joju. B.Sc. Mathematics & Computer Science student building CyberX (Friday) cybersecurity toolkit, SOC Analyst & Penetration Tester, Full Stack Developer.",
+  title: "Chrison Mathew Joju | Cybersecurity Portfolio",
+  description: "Portfolio of Chrison Mathew Joju showcasing Cybersecurity, Full Stack Development, AI Security, SOC, Penetration Testing, Certifications, Projects, and Technical Skills.",
   keywords: [
     "Chrison Mathew Joju",
-    "Cybersecurity Enthusiast",
-    "Full-Stack Developer",
+    "Cybersecurity Portfolio",
     "SOC Analyst",
     "Penetration Tester",
+    "Full Stack Development",
+    "AI Security",
     "CyberX (Friday)",
-    "Ethical Hacking",
-    "Next.js 15 Portfolio",
-    "Python Developer"
+    "Hack The Box",
+    "TryHackMe"
   ],
   authors: [{ name: "Chrison Mathew Joju" }],
   openGraph: {
-    title: "Chrison Mathew Joju — Cybersecurity & Web Development Portfolio",
-    description: "Building intelligent systems, secure applications, cybersecurity toolkits, and modern web solutions.",
+    title: "Chrison Mathew Joju | Cybersecurity Portfolio",
+    description: "Portfolio of Chrison Mathew Joju showcasing Cybersecurity, Full Stack Development, AI Security, SOC, Penetration Testing, Certifications, Projects, and Technical Skills.",
     url: "https://chrisonjoju.dev",
     siteName: "Chrison Mathew Joju Portfolio",
     locale: "en_US",
@@ -49,8 +49,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Chrison Mathew Joju — Cybersecurity Enthusiast & Full-Stack Developer",
-    description: "Building CyberX (Friday) Cybersecurity Toolkit & Advanced Security Solutions.",
+    title: "Chrison Mathew Joju | Cybersecurity Portfolio",
+    description: "Portfolio of Chrison Mathew Joju showcasing Cybersecurity, Full Stack Development, AI Security, SOC, Penetration Testing, Certifications, Projects, and Technical Skills.",
   },
 };
 
